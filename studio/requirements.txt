@@ -1,0 +1,8 @@
+# Python du studio (dans studio/.venv) : npm run doctor -- --fix
+numpy==2.3.5
+librosa==0.11.0
+soundfile==0.14.0
+faster-whisper==1.2.1
+av<19            # av 19 casse l'ouverture de fichiers par faster-whisper 1.2
+openai==3.55.1
+# Facultatif (≈ 2 Go, torch) : pip install whisperx==3.8.6

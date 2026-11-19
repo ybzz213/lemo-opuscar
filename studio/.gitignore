@@ -1,0 +1,10 @@
+node_modules/
+.venv/
+.env
+.env.*
+!.env.example
+out/
+# Les projets contiennent vos sons, paroles et images : ils restent sur votre machine.
+projects/*
+!projects/README.md
+*.log
