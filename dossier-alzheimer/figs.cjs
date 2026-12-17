@@ -1,6 +1,6 @@
 const { chromium } = require('playwright');
 const F = "font-family='Arial' ";
-const ink='#1f2937', edge='#6b7280', acc='#1d4ed8', accBg='#e8effd', tint='#f3f4f6';
+const ink='#1f2937', edge='#6b7280'; let acc='#2E5A9C', accBg='#EAF1FB', tint='#f3f4f6';
 const box=(x,y,w,h,lines,opt={})=>{const bg=opt.main?accBg:(opt.fill||'white'), st=opt.main?acc:edge;
  let s=`<rect x='${x}' y='${y}' width='${w}' height='${h}' rx='8' fill='${bg}' stroke='${st}' stroke-width='${opt.main?2:1.2}'/>`;
  const n=lines.length, lh=18, y0=y+h/2-(n-1)*lh/2+5;
@@ -22,6 +22,7 @@ f1+=box(mx,380,mw,bh,["Dégénérescence puis mort des neurones"],{main:true});
 f1+=arr(W/2,432,W/2,458)+box(mx,460,mw,bh,["Hippocampe atteint en premier :","troubles de la mémoire récente"]);
 f1+=arr(W/2,512,W/2,538)+box(mx,540,mw,bh,["Extension : langage, orientation,","gestes, fonctions exécutives"])+`</svg>`;
 f1=f1.replace("height='600' viewBox='0 0 760 600'","height='610' viewBox='0 0 760 610'");
+acc='#17806D'; accBg='#E6F4F1'; tint='#F4FAF8';
 // fig2 : parcours
 let f2=`<svg xmlns='http://www.w3.org/2000/svg' width='${W}' height='420' viewBox='0 0 ${W} 420'>${defs}<rect width='100%' height='100%' fill='white'/>`;
 const sw=220, sy=20, sh=118, xs=[20,270,520];
@@ -33,6 +34,27 @@ f2+=`<text ${F}x='${W/2}' y='224' text-anchor='middle' font-size='15' font-weigh
 const T=[["Médicaments","Anticholinestérasiques,","mémantine (non remboursés)","Anticorps anti-amyloïdes"],["Non médicamenteux","Orthophonie, ergothérapie,","stimulation cognitive","Activité physique adaptée"],["Accompagnement","Soutien et répit des aidants","Aides à domicile, EHPAD","Protection juridique"]];
 T.forEach((l,i)=>{f2+=box(36+i*236,240,216,140,l,{boldFirst:true,main:i===1});});
 f2+=`</svg>`;
+
+// fig3 : cercle vicieux
+acc='#2E5A9C'; accBg='#EAF1FB';
+let f3=`<svg xmlns='http://www.w3.org/2000/svg' width='760' height='500' viewBox='0 0 760 500'>${defs}<rect width='100%' height='100%' fill='white'/>`;
+const cx=380, cy=262, bw3=236, bh3=62;
+const L=[["Maladie d’Alzheimer","troubles cognitifs, apathie"],["Moins d’activité","physique au quotidien"],["Perte de force, d’endurance","et d’équilibre"],["Chutes et","peur de tomber"],["Isolement et","perte d’autonomie"]];
+const pos=[[380,60],[622,200],[548,440],[212,440],[138,200]];
+const ar=[[498,74,600,166],[650,234,600,406],[428,444,332,444],[180,406,130,236],[160,166,262,74]];
+ar.forEach(([x1,y1,x2,y2])=>{f3+=arr(x1,y1,x2,y2);});
+pos.forEach(([x,y],i)=>{f3+=box(x-bw3/2,y-bh3/2,bw3,bh3,L[i],{boldFirst:true,main:i===0});});
+f3+=`<circle cx='${cx}' cy='${cy}' r='78' fill='#FCF0E3' stroke='#C8691C' stroke-width='2'/>`;
+f3+=`<text ${F}x='${cx}' y='${cy-8}' text-anchor='middle' font-size='16' font-weight='700' fill='#9A4E12'>L’APA casse</text><text ${F}x='${cx}' y='${cy+14}' text-anchor='middle' font-size='16' font-weight='700' fill='#9A4E12'>ce cercle</text>`;
+f3+=`</svg>`;
+// couverture : réseau de neurones
+let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647; return seed/2147483647;};
+const pts=[]; for(let i=0;i<70;i++) pts.push([20+rnd()*720, 20+rnd()*260]);
+let cv=`<svg xmlns='http://www.w3.org/2000/svg' width='760' height='300' viewBox='0 0 760 300'><rect width='100%' height='100%' fill='white'/>`;
+for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const [x1,y1]=pts[i],[x2,y2]=pts[j];const dd=Math.hypot(x1-x2,y1-y2);
+ if(dd<95){const fade=Math.max(0.08,1-((x1+x2)/2)/760); cv+=`<line x1='${x1}' y1='${y1}' x2='${x2}' y2='${y2}' stroke='#2E5A9C' stroke-opacity='${(fade*0.7).toFixed(2)}' stroke-width='1.3' ${((x1+x2)/2>470)?"stroke-dasharray='4 5'":''}/>`;}}
+pts.forEach(([x,y])=>{const fade=Math.max(0.15,1-x/760); cv+=`<circle cx='${x}' cy='${y}' r='${x>470?4:6}' fill='${x>470?'#C8D3E6':'#1F3A68'}' fill-opacity='${fade.toFixed(2)}'/>`;});
+cv+=`</svg>`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({deviceScaleFactor:3});
-for(const [n,s] of [['fig1',f1],['fig2',f2]]){await p.setContent(`<html><body style='margin:0'>${s}</body></html>`);const e=await p.$('svg');await e.screenshot({path:n+'.png'});}
+for(const [n,s] of [['fig1',f1],['fig2',f2],['fig3',f3],['cover',cv]]){await p.setContent(`<html><body style='margin:0'>${s}</body></html>`);const e=await p.$('svg');await e.screenshot({path:n+'.png'});}
 await b.close();})();

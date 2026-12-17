@@ -11,10 +11,12 @@ Organisation mondiale de la Santé. (2025). *Démence : principaux faits* [Aide-
 ## Articles scientifiques
 Braak, H., & Braak, E. (1991). Neuropathological stageing of Alzheimer-related changes. *Acta Neuropathologica, 82*(4), 239–259.
 Dubois, B., Touchon, J., Portet, F., Ousset, P.-J., Vellas, B., & Michel, B. (2002). « Les 5 mots », épreuve simple et sensible pour le diagnostic de la maladie d'Alzheimer. *La Presse Médicale, 31*(36), 1696–1699.
+van Dyck, C. H., Swanson, C. J., Aisen, P., et al. (2023). Lecanemab in early Alzheimer's disease. *New England Journal of Medicine, 388*(1), 9–21.
 Erickson, K. I., Voss, M. W., Prakash, R. S., et al. (2011). Exercise training increases size of hippocampus and improves memory. *Proceedings of the National Academy of Sciences, 108*(7), 3017–3022.
 Folstein, M. F., Folstein, S. E., & McHugh, P. R. (1975). "Mini-mental state": A practical method for grading the cognitive state of patients for the clinician. *Journal of Psychiatric Research, 12*(3), 189–198.
 Forbes, D., Forbes, S. C., Blake, C. M., Thiessen, E. J., & Forbes, S. (2015). Exercise programs for people with dementia. *Cochrane Database of Systematic Reviews*, (4), CD006489.
 Groot, C., Hooghiemstra, A. M., Raijmakers, P. G., et al. (2016). The effect of physical activity on cognitive function in patients with dementia: A meta-analysis of randomized control trials. *Ageing Research Reviews, 25*, 13–23.
+Guralnik, J. M., Simonsick, E. M., Ferrucci, L., et al. (1994). A short physical performance battery assessing lower extremity function: Association with self-reported disability and prediction of mortality and nursing home admission. *Journal of Gerontology, 49*(2), M85–M94.
 Hoffmann, K., Sobol, N. A., Frederiksen, K. S., et al. (2016). Moderate-to-high intensity physical exercise in patients with Alzheimer's disease: A randomized controlled trial. *Journal of Alzheimer's Disease, 50*(2), 443–453.
 Jansen, P., & Dahmen-Zimmer, K. (2012). Effects of cognitive, motor, and karate training on cognitive functioning and emotional well-being of elderly people. *Frontiers in Psychology, 3*, 40.
 Lam, L. C. W., Chau, R. C. M., Wong, B. M. L., et al. (2012). A 1-year randomized controlled trial comparing mind body exercise (Tai Chi) with stretching and toning exercise on cognitive function in older Chinese adults at risk of cognitive decline. *Journal of the American Medical Directors Association, 13*(6), 568.e15–568.e20.
@@ -22,9 +24,10 @@ Lamb, S. E., Sheehan, B., Atherton, N., et al. (2018). Dementia And Physical Act
 Laurin, D., Verreault, R., Lindsay, J., MacPherson, K., & Rockwood, K. (2001). Physical activity and risk of cognitive impairment and dementia in elderly persons. *Archives of Neurology, 58*(3), 498–504.
 Livingston, G., Huntley, J., Liu, K. Y., et al. (2024). Dementia prevention, intervention, and care: 2024 report of the Lancet standing Commission. *The Lancet, 404*(10452), 572–628.
 McKinley, P., Jacobson, A., Leroux, A., Bednarczyk, V., Rossignol, M., & Fung, J. (2008). Effect of a community-based Argentine tango dance program on functional balance and confidence in older adults. *Journal of Aging and Physical Activity, 16*(4), 435–453.
+Podsiadlo, D., & Richardson, S. (1991). The timed "Up & Go": A test of basic functional mobility for frail elderly persons. *Journal of the American Geriatrics Society, 39*(2), 142–148.
 Rehfeld, K., Müller, P., Aye, N., et al. (2017). Dancing or fitness sport? The effects of two training programs on hippocampal plasticity and balance abilities in healthy seniors. *Frontiers in Human Neuroscience, 11*, 305.
 Rolland, Y., Pillard, F., Klapouszczak, A., et al. (2007). Exercise program for nursing home residents with Alzheimer's disease: A 1-year randomized, controlled trial. *Journal of the American Geriatrics Society, 55*(2), 158–165.
-van Dyck, C. H., Swanson, C. J., Aisen, P., et al. (2023). Lecanemab in early Alzheimer's disease. *New England Journal of Medicine, 388*(1), 9–21.
+Vellas, B. J., Wayne, S. J., Romero, L., Baumgartner, R. N., Rubenstein, L. Z., & Garry, P. J. (1997). One-leg balance is an important predictor of injurious falls in older persons. *Journal of the American Geriatrics Society, 45*(6), 735–738.
 Wolf, S. L., Barnhart, H. X., Kutner, N. G., McNeely, E., Coogler, C., & Xu, T. (1996). Reducing frailty and falls in older persons: An investigation of Tai Chi and computerized balance training. *Journal of the American Geriatrics Society, 44*(5), 489–497.
 ## Texte réglementaire
 Décret n° 2016-1990 du 30 décembre 2016 relatif aux conditions de dispensation de l'activité physique adaptée prescrite par le médecin traitant à des patients atteints d'une affection de longue durée. *Journal officiel de la République française*.
