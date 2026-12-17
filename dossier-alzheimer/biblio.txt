@@ -1,33 +1,32 @@
-## Institutions, recommandations et associations
-Assurance Maladie. (2025). *Maladie d'Alzheimer : définition, causes et fréquence*. ameli.fr. [URL et date de consultation à ajouter]
-France Alzheimer et maladies apparentées. (s.d.). *Accompagner un proche malade*. francealzheimer.org. [URL et date de consultation à ajouter]
-Haute Autorité de Santé. (2016). *Médicaments de la maladie d'Alzheimer : un intérêt médical insuffisant pour justifier leur prise en charge par la solidarité nationale*. HAS.
-Haute Autorité de Santé. (2018). *Guide parcours de soins des patients présentant un trouble neurocognitif associé à la maladie d'Alzheimer ou à une maladie apparentée*. HAS.
-Haute Autorité de Santé. (2022). *Consultation et prescription médicale d'activité physique à des fins de santé chez l'adulte*. HAS.
-Inserm. (2025). *Alzheimer (maladie d') : dossier thématique*. inserm.fr. [URL et date de consultation à ajouter]
-Ministère de la Santé. (s.d.). *La maladie d'Alzheimer*. sante.gouv.fr. [URL et date de consultation à ajouter]
-Organisation mondiale de la Santé. (2020). *Lignes directrices de l'OMS sur l'activité physique et la sédentarité*. OMS.
-Organisation mondiale de la Santé. (2025). *Démence : principaux faits* [Aide-mémoire]. who.int. [URL et date de consultation à ajouter]
+## Sites et documents institutionnels
+ASSURANCE MALADIE. *Maladie d'Alzheimer : définition, causes et fréquence* [en ligne]. Paris : Caisse nationale de l'Assurance Maladie, 2025. Disponible sur : https://www.ameli.fr [adresse exacte de la page à copier] [consulté le … décembre 2026].
+FRANCE ALZHEIMER ET MALADIES APPARENTÉES. *Accompagner un proche malade* [en ligne]. Paris : France Alzheimer, [Sans date]. Disponible sur : https://www.francealzheimer.org [adresse exacte de la page à copier] [consulté le … décembre 2026].
+FRANCE. Décret n° 2016-1990 du 30 décembre 2016 relatif aux conditions de dispensation de l'activité physique adaptée prescrite par le médecin traitant à des patients atteints d'une affection de longue durée. *Journal officiel de la République française*, 31 décembre 2016.
+HAUTE AUTORITÉ DE SANTÉ. *Médicaments de la maladie d'Alzheimer : un intérêt médical insuffisant pour justifier leur prise en charge par la solidarité nationale* [en ligne]. Saint-Denis La Plaine : HAS, 2016. Disponible sur : https://www.has-sante.fr [adresse exacte de la page à copier] [consulté le … décembre 2026].
+HAUTE AUTORITÉ DE SANTÉ. *Guide parcours de soins des patients présentant un trouble neurocognitif associé à la maladie d'Alzheimer ou à une maladie apparentée* [en ligne]. Saint-Denis La Plaine : HAS, 2018. Disponible sur : https://www.has-sante.fr [adresse exacte de la page à copier] [consulté le … décembre 2026].
+HAUTE AUTORITÉ DE SANTÉ. *Consultation et prescription médicale d'activité physique à des fins de santé chez l'adulte* [en ligne]. Saint-Denis La Plaine : HAS, 2022. Disponible sur : https://www.has-sante.fr [adresse exacte de la page à copier] [consulté le … décembre 2026].
+INSERM. *Alzheimer (maladie d') : dossier thématique* [en ligne]. Paris : Inserm, 2025. Disponible sur : https://www.inserm.fr [adresse exacte de la page à copier] [consulté le … décembre 2026].
+MINISTÈRE DE LA SANTÉ. *La maladie d'Alzheimer* [en ligne]. Paris : Ministère de la Santé, [Sans date]. Disponible sur : https://sante.gouv.fr [adresse exacte de la page à copier] [consulté le … décembre 2026].
+ORGANISATION MONDIALE DE LA SANTÉ. *Lignes directrices de l'OMS sur l'activité physique et la sédentarité* [en ligne]. Genève : OMS, 2020. Disponible sur : https://www.who.int [adresse exacte de la page à copier] [consulté le … décembre 2026].
+ORGANISATION MONDIALE DE LA SANTÉ. *Démence : principaux faits* [en ligne]. Genève : OMS, 2025. Disponible sur : https://www.who.int/fr [adresse exacte de la page à copier] [consulté le … décembre 2026].
 ## Articles scientifiques
-Braak, H., & Braak, E. (1991). Neuropathological stageing of Alzheimer-related changes. *Acta Neuropathologica, 82*(4), 239–259.
-Dubois, B., Touchon, J., Portet, F., Ousset, P.-J., Vellas, B., & Michel, B. (2002). « Les 5 mots », épreuve simple et sensible pour le diagnostic de la maladie d'Alzheimer. *La Presse Médicale, 31*(36), 1696–1699.
-van Dyck, C. H., Swanson, C. J., Aisen, P., et al. (2023). Lecanemab in early Alzheimer's disease. *New England Journal of Medicine, 388*(1), 9–21.
-Erickson, K. I., Voss, M. W., Prakash, R. S., et al. (2011). Exercise training increases size of hippocampus and improves memory. *Proceedings of the National Academy of Sciences, 108*(7), 3017–3022.
-Folstein, M. F., Folstein, S. E., & McHugh, P. R. (1975). "Mini-mental state": A practical method for grading the cognitive state of patients for the clinician. *Journal of Psychiatric Research, 12*(3), 189–198.
-Forbes, D., Forbes, S. C., Blake, C. M., Thiessen, E. J., & Forbes, S. (2015). Exercise programs for people with dementia. *Cochrane Database of Systematic Reviews*, (4), CD006489.
-Groot, C., Hooghiemstra, A. M., Raijmakers, P. G., et al. (2016). The effect of physical activity on cognitive function in patients with dementia: A meta-analysis of randomized control trials. *Ageing Research Reviews, 25*, 13–23.
-Guralnik, J. M., Simonsick, E. M., Ferrucci, L., et al. (1994). A short physical performance battery assessing lower extremity function: Association with self-reported disability and prediction of mortality and nursing home admission. *Journal of Gerontology, 49*(2), M85–M94.
-Hoffmann, K., Sobol, N. A., Frederiksen, K. S., et al. (2016). Moderate-to-high intensity physical exercise in patients with Alzheimer's disease: A randomized controlled trial. *Journal of Alzheimer's Disease, 50*(2), 443–453.
-Jansen, P., & Dahmen-Zimmer, K. (2012). Effects of cognitive, motor, and karate training on cognitive functioning and emotional well-being of elderly people. *Frontiers in Psychology, 3*, 40.
-Lam, L. C. W., Chau, R. C. M., Wong, B. M. L., et al. (2012). A 1-year randomized controlled trial comparing mind body exercise (Tai Chi) with stretching and toning exercise on cognitive function in older Chinese adults at risk of cognitive decline. *Journal of the American Medical Directors Association, 13*(6), 568.e15–568.e20.
-Lamb, S. E., Sheehan, B., Atherton, N., et al. (2018). Dementia And Physical Activity (DAPA) trial of moderate to high intensity exercise training for people with dementia: Randomised controlled trial. *BMJ, 361*, k1675.
-Laurin, D., Verreault, R., Lindsay, J., MacPherson, K., & Rockwood, K. (2001). Physical activity and risk of cognitive impairment and dementia in elderly persons. *Archives of Neurology, 58*(3), 498–504.
-Livingston, G., Huntley, J., Liu, K. Y., et al. (2024). Dementia prevention, intervention, and care: 2024 report of the Lancet standing Commission. *The Lancet, 404*(10452), 572–628.
-McKinley, P., Jacobson, A., Leroux, A., Bednarczyk, V., Rossignol, M., & Fung, J. (2008). Effect of a community-based Argentine tango dance program on functional balance and confidence in older adults. *Journal of Aging and Physical Activity, 16*(4), 435–453.
-Podsiadlo, D., & Richardson, S. (1991). The timed "Up & Go": A test of basic functional mobility for frail elderly persons. *Journal of the American Geriatrics Society, 39*(2), 142–148.
-Rehfeld, K., Müller, P., Aye, N., et al. (2017). Dancing or fitness sport? The effects of two training programs on hippocampal plasticity and balance abilities in healthy seniors. *Frontiers in Human Neuroscience, 11*, 305.
-Rolland, Y., Pillard, F., Klapouszczak, A., et al. (2007). Exercise program for nursing home residents with Alzheimer's disease: A 1-year randomized, controlled trial. *Journal of the American Geriatrics Society, 55*(2), 158–165.
-Vellas, B. J., Wayne, S. J., Romero, L., Baumgartner, R. N., Rubenstein, L. Z., & Garry, P. J. (1997). One-leg balance is an important predictor of injurious falls in older persons. *Journal of the American Geriatrics Society, 45*(6), 735–738.
-Wolf, S. L., Barnhart, H. X., Kutner, N. G., McNeely, E., Coogler, C., & Xu, T. (1996). Reducing frailty and falls in older persons: An investigation of Tai Chi and computerized balance training. *Journal of the American Geriatrics Society, 44*(5), 489–497.
-## Texte réglementaire
-Décret n° 2016-1990 du 30 décembre 2016 relatif aux conditions de dispensation de l'activité physique adaptée prescrite par le médecin traitant à des patients atteints d'une affection de longue durée. *Journal officiel de la République française*.
+BRAAK H., BRAAK E. Neuropathological stageing of Alzheimer-related changes. *Acta Neuropathologica*, 1991, vol. 82, n° 4, p. 239-259.
+DUBOIS B., TOUCHON J., PORTET F., et al. « Les 5 mots », épreuve simple et sensible pour le diagnostic de la maladie d'Alzheimer. *La Presse Médicale*, 2002, vol. 31, n° 36, p. 1696-1699.
+ERICKSON K.I., VOSS M.W., PRAKASH R.S., et al. Exercise training increases size of hippocampus and improves memory. *Proceedings of the National Academy of Sciences*, 2011, vol. 108, n° 7, p. 3017-3022.
+FOLSTEIN M.F., FOLSTEIN S.E., McHUGH P.R. "Mini-mental state": a practical method for grading the cognitive state of patients for the clinician. *Journal of Psychiatric Research*, 1975, vol. 12, n° 3, p. 189-198.
+FORBES D., FORBES S.C., BLAKE C.M., et al. Exercise programs for people with dementia. *Cochrane Database of Systematic Reviews*, 2015, n° 4, CD006489.
+GROOT C., HOOGHIEMSTRA A.M., RAIJMAKERS P.G., et al. The effect of physical activity on cognitive function in patients with dementia: a meta-analysis of randomized control trials. *Ageing Research Reviews*, 2016, vol. 25, p. 13-23.
+GURALNIK J.M., SIMONSICK E.M., FERRUCCI L., et al. A short physical performance battery assessing lower extremity function. *Journal of Gerontology*, 1994, vol. 49, n° 2, p. M85-M94.
+HOFFMANN K., SOBOL N.A., FREDERIKSEN K.S., et al. Moderate-to-high intensity physical exercise in patients with Alzheimer's disease: a randomized controlled trial. *Journal of Alzheimer's Disease*, 2016, vol. 50, n° 2, p. 443-453.
+JANSEN P., DAHMEN-ZIMMER K. Effects of cognitive, motor, and karate training on cognitive functioning and emotional well-being of elderly people. *Frontiers in Psychology*, 2012, vol. 3, article 40.
+LAM L.C.W., CHAU R.C.M., WONG B.M.L., et al. A 1-year randomized controlled trial comparing mind body exercise (Tai Chi) with stretching and toning exercise on cognitive function in older Chinese adults at risk of cognitive decline. *Journal of the American Medical Directors Association*, 2012, vol. 13, n° 6, p. 568.e15-568.e20.
+LAMB S.E., SHEEHAN B., ATHERTON N., et al. Dementia And Physical Activity (DAPA) trial of moderate to high intensity exercise training for people with dementia: randomised controlled trial. *BMJ*, 2018, vol. 361, k1675.
+LAURIN D., VERREAULT R., LINDSAY J., et al. Physical activity and risk of cognitive impairment and dementia in elderly persons. *Archives of Neurology*, 2001, vol. 58, n° 3, p. 498-504.
+LIVINGSTON G., HUNTLEY J., LIU K.Y., et al. Dementia prevention, intervention, and care: 2024 report of the Lancet standing Commission. *The Lancet*, 2024, vol. 404, n° 10452, p. 572-628.
+McKINLEY P., JACOBSON A., LEROUX A., et al. Effect of a community-based Argentine tango dance program on functional balance and confidence in older adults. *Journal of Aging and Physical Activity*, 2008, vol. 16, n° 4, p. 435-453.
+PODSIADLO D., RICHARDSON S. The timed "Up & Go": a test of basic functional mobility for frail elderly persons. *Journal of the American Geriatrics Society*, 1991, vol. 39, n° 2, p. 142-148.
+REHFELD K., MÜLLER P., AYE N., et al. Dancing or fitness sport? The effects of two training programs on hippocampal plasticity and balance abilities in healthy seniors. *Frontiers in Human Neuroscience*, 2017, vol. 11, article 305.
+ROLLAND Y., PILLARD F., KLAPOUSZCZAK A., et al. Exercise program for nursing home residents with Alzheimer's disease: a 1-year randomized, controlled trial. *Journal of the American Geriatrics Society*, 2007, vol. 55, n° 2, p. 158-165.
+VAN DYCK C.H., SWANSON C.J., AISEN P., et al. Lecanemab in early Alzheimer's disease. *New England Journal of Medicine*, 2023, vol. 388, n° 1, p. 9-21.
+VELLAS B.J., WAYNE S.J., ROMERO L., et al. One-leg balance is an important predictor of injurious falls in older persons. *Journal of the American Geriatrics Society*, 1997, vol. 45, n° 6, p. 735-738.
+WOLF S.L., BARNHART H.X., KUTNER N.G., et al. Reducing frailty and falls in older persons: an investigation of Tai Chi and computerized balance training. *Journal of the American Geriatrics Society*, 1996, vol. 44, n° 5, p. 489-497.

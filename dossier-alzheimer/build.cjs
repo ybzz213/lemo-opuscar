@@ -20,11 +20,12 @@ let cur = PART[0];
 
 const typo = s => s.replace(/'/g, '\u2019').replace(/ ([:;?!»%])/g, '\u00A0$1').replace(/« /g, '«\u00A0');
 function runs(text, base = {}) {
-  const out = []; const re = /(\*\*[^*]+\*\*|\*[^*]+\*)/g; let last = 0, m;
+  const out = []; const re = /(\*\*[^*]+\*\*|\*[^*]+\*|\{g\})/g; let last = 0, m;
   text = typo(text);
   while ((m = re.exec(text))) {
     if (m.index > last) out.push(new TextRun({ text: text.slice(last, m.index), ...base }));
     const t = m[0];
+    if (t === '{g}') { out.push(new TextRun({ text: '*', ...base, bold: true, superScript: true, color: cur[0] })); last = m.index + t.length; continue; }
     out.push(t.startsWith('**') ? new TextRun({ text: t.slice(2, -2), ...base, bold: true }) : new TextRun({ text: t.slice(1, -1), ...base, italics: true }));
     last = m.index + t.length;
   }
@@ -128,7 +129,7 @@ function fig(file, cap, width = 520) {
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 80, after: 240 }, children: [new TextRun({ text: typo(cap), italics: true, size: 19, color: '595959' })] })];
 }
 
-function banner(text) {
+function banner(text, pbb) {
   const m = text.match(/^Partie (I+) – (.*)$/);
   const kicker = m ? `PARTIE ${m[1]}` : null, title = m ? m[2] : text;
   const ch = [];
@@ -136,7 +137,7 @@ function banner(text) {
   ch.push(new TextRun({ text: typo(title), bold: true, size: 34, color: 'FFFFFF' }));
   return new Paragraph({ heading: HeadingLevel.HEADING_1, children: ch, shading: { fill: cur[0], type: ShadingType.CLEAR, color: 'auto' },
     border: { top: line(cur[0], 24), bottom: line(cur[0], 24), left: line(cur[0], 24), right: line(cur[0], 24) },
-    spacing: { before: 0, after: 320, line: 300, lineRule: LineRuleType.AUTO }, indent: { left: 120, right: 120 } });
+    spacing: { before: 0, after: 320, line: 300, lineRule: LineRuleType.AUTO }, indent: { left: 120, right: 120 }, pageBreakBefore: !!pbb });
 }
 const h2 = t => new Paragraph({ heading: HeadingLevel.HEADING_2, children: [new TextRun({ text: typo(t), color: cur[0] })],
   border: { bottom: line(cur[2], 8) } });
@@ -153,7 +154,7 @@ const D = {
        ['Autonomie conservée', 'Retentissement progressif sur la vie quotidienne']], [4535, 4535], 'D\'après Inserm (2025) et France Alzheimer (s.d.)'),
     facteurs: () => table(2, 'Les principaux facteurs de risque', ['Facteur', 'Explication', 'Modifiable ?'],
       [['L\'âge', 'Principal facteur de risque. Le vieillissement favorise les processus neurodégénératifs, mais vieillir ne signifie pas développer la maladie.', 'Non'],
-       ['La génétique', 'La variante ε4 du gène APOE augmente le risque. De rares formes familiales sont liées à des mutations héréditaires.', 'Non'],
+       ['La génétique', 'La variante ε4 du gène APOE{g} augmente le risque. De rares formes familiales sont liées à des mutations héréditaires.', 'Non'],
        ['Cardiovasculaire et métabolique', 'Hypertension, diabète, obésité, excès de cholestérol : ils altèrent les vaisseaux et le fonctionnement cérébral.', 'Oui'],
        ['Le mode de vie', 'Sédentarité, tabac, excès d\'alcool, alimentation déséquilibrée. L\'activité physique régulière est protectrice.', 'Oui'],
        ['Social et sensoriel', 'Isolement social, dépression, perte auditive, troubles visuels non corrigés.', 'En partie']],
@@ -174,12 +175,12 @@ const D = {
       { firstColFill: ['7FA3D6', '2E5A9C', '1B355E'], firstColWhite: true }),
     tests: () => table(5, 'Les principaux tests de repérage', ['Test', 'Ce qu\'il évalue', 'Principe'],
       [['MMSE / (Folstein et al., 1975)', 'Fonctionnement cognitif global', 'Questionnaire noté sur 30 : orientation, mémoire, attention, calcul, langage, praxies'],
-       ['Test des 5 mots / (Dubois et al., 2002)', 'Mémoire épisodique', 'Apprendre 5 mots puis les rappeler, avec un indice si besoin, pour distinguer un trouble de mémoire d\'un trouble de l\'attention'],
+       ['Test des 5 mots / (Dubois et al., 2002)', 'Mémoire épisodique{g}', 'Apprendre 5 mots puis les rappeler, avec un indice si besoin, pour distinguer un trouble de mémoire d\'un trouble de l\'attention'],
        ['Test de l\'horloge', 'Organisation visuo-spatiale, fonctions exécutives', 'Dessiner une horloge et placer les aiguilles sur une heure donnée'],
        ['Échelle IADL (Lawton)', 'Autonomie dans la vie quotidienne', 'Questions sur le téléphone, les courses, les médicaments, le budget']],
       [2500, 2600, 3970], 'D\'après HAS (2018)'),
     medicaments: () => table(6, 'Les traitements médicamenteux', ['Classe', 'Exemples', 'Action', 'Limites'],
-      [['Anticholinestérasiques', 'Donépézil, galantamine, rivastigmine', 'Augmentent l\'acétylcholine, un messager chimique de la mémoire', 'Effet modeste, effets digestifs et cardiaques ; non remboursés depuis 2018'],
+      [['Anticholinestérasiques', 'Donépézil, galantamine, rivastigmine', 'Augmentent l\'acétylcholine{g}, un messager chimique de la mémoire', 'Effet modeste, effets digestifs et cardiaques ; non remboursés depuis 2018'],
        ['Antagoniste NMDA', 'Mémantine', 'Protège les neurones d\'un excès de glutamate', 'Effet modeste ; non remboursée depuis 2018'],
        ['Anticorps anti-amyloïdes', 'Lécanémab', 'Éliminent les plaques amyloïdes', 'Stade précoce seulement, surveillance IRM (œdème, micro-hémorragies), accès limité']],
       [2100, 1900, 2500, 2570], 'D\'après HAS (2016) et van Dyck et al. (2023)'),
@@ -206,7 +207,7 @@ const D = {
     adaptation: () => table(10, 'Adapter l\'APA selon le stade de la maladie', ['Stade', 'Objectifs', 'Activités', 'Modalités'],
       [['Léger', 'Installer une habitude d\'activité, entretenir la condition physique', 'Marche, renforcement, tango, danse, tai-chi en groupe', 'Séances de 45 à 60 min, consignes simples'],
        ['Modéré', 'Marche, équilibre, prévention des chutes', 'Parcours de marche, transferts, danse simple, enchaînements courts', 'Séances plus courtes, routine stable, démonstration'],
-       ['Sévère', 'Préserver la mobilité, le plaisir, la relation', 'Mobilisations, travail assis, transferts, verticalisation, danse assise', 'Individuel, courtes séquences, présence rassurante']],
+       ['Sévère', 'Préserver la mobilité, le plaisir, la relation', 'Mobilisations, travail assis, transferts, verticalisation{g}, danse assise', 'Individuel, courtes séquences, présence rassurante']],
       [1300, 2600, 2770, 2400], 'Réalisation personnelle', { firstColFill: ['F0B47E', 'C8691C', '8A4512'], firstColWhite: true }),
     seance: () => table(11, 'Exemple de séance d\'APA (stade léger à modéré, environ 45 minutes, en groupe)', ['Temps', 'Contenu', 'Objectif'],
       [['10 min', 'Accueil, rappel du prénom de chacun, échauffement en musique (marche sur place, mobilisations articulaires)', 'Repères, préparation à l\'effort'],
@@ -215,7 +216,39 @@ const D = {
        ['5 min', 'Jeu en double tâche : marcher en nommant des couleurs', 'Attention, marche en double tâche'],
        ['5 min', 'Retour au calme, étirements, échange sur le ressenti', 'Récupération, lien social']],
       [1100, 5270, 2700], 'Réalisation personnelle'),
-    abrev: () => table('A1', 'Liste des abréviations', ['Sigle', 'Signification'],
+    glossaire: () => table('A1', 'Glossaire', ['Terme', 'Définition'],
+      [['Acétylcholine', 'Messager chimique (neurotransmetteur) qui permet aux neurones de communiquer ; il joue un rôle important dans la mémoire et l\'attention.'],
+       ['Affection de longue durée (ALD)', 'Maladie grave ou chronique nécessitant un traitement prolongé ; les soins liés sont pris en charge à 100 % par l\'Assurance Maladie.'],
+       ['Anosognosie', 'Absence de conscience de ses propres troubles : la personne ne se rend pas compte de ses difficultés.'],
+       ['Apathie', 'Diminution de la motivation, de l\'initiative et de l\'intérêt pour les activités.'],
+       ['APOE (apolipoprotéine E)', 'Gène qui existe sous plusieurs formes ; la forme ε4 augmente le risque de développer la maladie d\'Alzheimer.'],
+       ['APP (protéine précurseur de l\'amyloïde)', 'Protéine de la membrane des neurones ; sa découpe produit les fragments bêta-amyloïdes.'],
+       ['BDNF', 'Protéine produite notamment pendant l\'exercice, qui favorise la survie des neurones et la création de nouvelles connexions.'],
+       ['Bilan neuropsychologique', 'Série de tests, réalisés par un neuropsychologue, qui évaluent précisément la mémoire, le langage, l\'attention et les fonctions exécutives.'],
+       ['Biomarqueur', 'Mesure biologique (dans le sang, le liquide cérébrospinal ou par imagerie) qui signale la présence d\'une maladie.'],
+       ['Cohorte', 'Groupe de personnes suivies pendant plusieurs années pour étudier l\'apparition d\'une maladie.'],
+       ['Cortex', 'Couche externe du cerveau, siège des fonctions les plus élaborées : langage, raisonnement, perception.'],
+       ['Déconditionnement', 'Perte des capacités physiques (force, endurance, équilibre) causée par l\'inactivité.'],
+       ['Double tâche', 'Réalisation de deux tâches en même temps, par exemple marcher en parlant.'],
+       ['Échelle de Borg', 'Échelle sur laquelle la personne note l\'intensité de l\'effort qu\'elle ressent.'],
+       ['Fonctions cognitives', 'Capacités mentales qui permettent de percevoir, mémoriser, raisonner, communiquer et agir.'],
+       ['Fonctions exécutives', 'Capacités qui permettent de planifier, d\'organiser, de s\'adapter et de contrôler ses actions.'],
+       ['Hippocampe', 'Structure du lobe temporal indispensable à la formation des nouveaux souvenirs.'],
+       ['Hyperphosphorylation', 'Ajout excessif de groupements phosphate sur une protéine, qui modifie son fonctionnement.'],
+       ['Liquide cérébrospinal', 'Liquide qui entoure le cerveau et la moelle épinière ; il est prélevé par ponction lombaire.'],
+       ['Mémoire épisodique', 'Mémoire des événements vécus, situés dans le temps et dans l\'espace.'],
+       ['Mémoire procédurale', 'Mémoire des gestes et savoir-faire automatisés : marcher, danser, faire du vélo.'],
+       ['Méta-analyse', 'Étude qui regroupe les résultats de plusieurs études sur une même question pour en tirer une conclusion plus solide.'],
+       ['Microtubules', 'Petits tubes qui forment le « squelette » du neurone et servent au transport à l\'intérieur de la cellule.'],
+       ['MMSE', 'Test de 30 points qui évalue rapidement le fonctionnement cognitif global.'],
+       ['Neurodégénérative (maladie)', 'Maladie qui entraîne la destruction progressive des neurones.'],
+       ['Neurone', 'Cellule nerveuse qui reçoit et transmet les informations dans le système nerveux.'],
+       ['Sarcopénie', 'Perte de masse et de force musculaires liée à l\'âge, accentuée par l\'inactivité.'],
+       ['Syndrome aphaso-apraxo-agnosique', 'Association de troubles du langage (aphasie), des gestes (apraxie) et de la reconnaissance (agnosie).'],
+       ['Trouble neurocognitif majeur', 'Terme qui remplace « démence » : déclin cognitif assez important pour retentir sur l\'autonomie.'],
+       ['Verticalisation', 'Fait d\'aider une personne à passer en position debout et à s\'y maintenir.']],
+      [2900, 6170], ''),
+    abrev: () => table('A2', 'Liste des abréviations', ['Sigle', 'Signification'],
       [['ALD', 'Affection de longue durée'], ['APA', 'Activité physique adaptée'], ['APP', 'Protéine précurseur de l\'amyloïde'],
        ['BDNF', 'Facteur neurotrophique dérivé du cerveau (Brain-Derived Neurotrophic Factor)'], ['CMRR', 'Centre mémoire de ressources et de recherche'],
        ['EHPAD', 'Établissement d\'hébergement pour personnes âgées dépendantes'], ['ESA', 'Équipe spécialisée Alzheimer'], ['HAS', 'Haute Autorité de Santé'],
@@ -224,7 +257,7 @@ const D = {
        ['SPCD', 'Symptômes psychologiques et comportementaux des démences'], ['SPPB', 'Short Physical Performance Battery'],
        ['TEP', 'Tomographie par émission de positons'], ['TUG', 'Timed Up and Go'], ['UHR', 'Unité d\'hébergement renforcée']],
       [1600, 7470], ''),
-    evaltests: () => table('A2', 'Fiche d\'évaluation des capacités physiques', ['Test', 'Ce qu\'il mesure', 'Protocole', 'Repère indicatif'],
+    evaltests: () => table('A3', 'Fiche d\'évaluation des capacités physiques', ['Test', 'Ce qu\'il mesure', 'Protocole', 'Repère indicatif'],
       [['Vitesse de marche (4 m)', 'Capacité de marche', 'Marcher 4 m à vitesse habituelle, chronométré', 'Une vitesse < 0,8 m/s signale une fragilité'],
        ['Timed Up and Go / (Podsiadlo et Richardson, 1991)', 'Mobilité, risque de chute', 'Se lever d\'une chaise, marcher 3 m, faire demi-tour, revenir s\'asseoir', 'Un temps élevé (> 13 s environ) signale un risque de chute'],
        ['Appui unipodal / (Vellas et al., 1997)', 'Équilibre statique', 'Tenir sur une jambe, yeux ouverts', '< 5 s : risque de chute accru'],
@@ -238,11 +271,11 @@ const D = {
     oms: [['150 à 300 min', 'd\'activité d\'endurance modérée par semaine', ''], ['2 jours', 'de renforcement musculaire par semaine', ''], ['3 jours', 'd\'exercices d\'équilibre par semaine', '']],
   },
   cards: {
-    moteur: [['La marche', ['Vitesse diminuée, pas raccourci', 'Marche irrégulière', 'Nettement aggravée en **double tâche**']],
+    moteur: [['La marche', ['Vitesse diminuée, pas raccourci', 'Marche irrégulière', 'Nettement aggravée en **double tâche**{g}']],
       ['L\'équilibre et la coordination', ['Contrôle postural dégradé', 'Demi-tours et transferts difficiles (se lever d\'une chaise)', 'Enchaînements de gestes perturbés']],
-      ['La force et la condition physique', ['Fonte musculaire (**sarcopénie**) accélérée', 'Baisse de l\'endurance', 'Perte de poids fréquente']],
+      ['La force et la condition physique', ['Fonte musculaire (**sarcopénie**{g}) accélérée', 'Baisse de l\'endurance', 'Perte de poids fréquente']],
       ['Le risque de chute', ['Chutes plus fréquentes que chez les personnes âgées sans troubles', 'Fractures, hospitalisations', '**Peur de tomber** et repli sur soi']]],
-    psycho: [['Troubles du comportement (SPCD)', ['**Apathie** : perte de motivation, très fréquente', 'Dépression, anxiété, irritabilité', 'Agitation, déambulation, troubles du sommeil']],
+    psycho: [['Troubles du comportement (SPCD)', ['**Apathie**{g} : perte de motivation, très fréquente', 'Dépression, anxiété, irritabilité', 'Agitation, déambulation, troubles du sommeil']],
       ['Isolement social', ['Gêne liée aux troubles du langage', 'Réduction des sorties et des relations', 'Moins de stimulations, ce qui aggrave les troubles']],
       ['Perte d\'autonomie', ['D\'abord les activités complexes : budget, courses, médicaments', 'Puis les activités de base : toilette, habillage, repas', 'Évaluée par les échelles IADL (Lawton) et ADL (Katz)']],
       ['Les aidants', ['Souvent un conjoint ou un enfant', 'Charge physique et psychologique lourde', 'Risque d\'**épuisement** : l\'aidant doit aussi être accompagné']]],
@@ -251,20 +284,20 @@ const D = {
       ['Hébergement adapté', ['EHPAD', 'Pôles d\'activités et de soins adaptés (PASA)', 'Unités d\'hébergement renforcées (UHR)']],
       ['Protection juridique', ['Sauvegarde de justice, curatelle, tutelle', 'Quand la personne ne peut plus gérer seule ses affaires']]],
     mecanismes: [['Cœur et vaisseaux', ['Meilleur débit sanguin cérébral', 'Action sur l\'hypertension, le diabète et l\'obésité']],
-      ['Neurones', ['Production de **BDNF**, une protéine qui favorise la survie et la plasticité des neurones']],
+      ['Neurones', ['Production de **BDNF**{g}, une protéine qui favorise la survie et la plasticité des neurones']],
       ['Hippocampe', ['Un an de marche a augmenté son volume d\'environ 2 % chez des personnes âgées sans démence (Erickson et al., 2011)']],
       ['Humeur et lien social', ['Moins d\'anxiété et de symptômes dépressifs', 'Rupture de l\'isolement grâce à la pratique en groupe']]],
     conseils: [['Communiquer', ['Une seule consigne à la fois, courte', 'Toujours accompagnée d\'une **démonstration**', 'Appeler la personne par son prénom']],
       ['Motiver', ['Utiliser la musique et des repères visuels', 'Valoriser la réussite, éviter l\'échec', 'Proposer des activités qui ont du sens']],
-      ['Sécuriser', ['Sol dégagé, chaises stables', 'Contrôler l\'intensité (échelle de Borg, test de la parole)', 'Surveiller la fatigue et l\'hydratation']],
+      ['Sécuriser', ['Sol dégagé, chaises stables', 'Contrôler l\'intensité (échelle de Borg{g}, test de la parole)', 'Surveiller la fatigue et l\'hydratation']],
       ['Impliquer', ['Garder une routine : même lieu, même horaire', 'Associer l\'aidant', 'Prolonger la pratique à domicile']]],
   },
   steps: {
     diagnostic: [['Entretien et examen clinique', 'Histoire des troubles, antécédents, traitements en cours, témoignage d\'un proche.'],
-      ['Bilan neuropsychologique', 'Réalisé par un neuropsychologue, il précise les fonctions atteintes et celles qui sont préservées.'],
+      ['Bilan neuropsychologique{g}', 'Réalisé par un neuropsychologue, il précise les fonctions atteintes et celles qui sont préservées.'],
       ['Bilan biologique', 'Recherche de causes curables de troubles cognitifs : troubles thyroïdiens, carence en vitamine B12, troubles métaboliques.'],
       ['Imagerie cérébrale (IRM)', 'Elle montre souvent une atrophie de l\'hippocampe et permet d\'écarter une autre cause (tumeur, accident vasculaire).'],
-      ['Biomarqueurs, en cas de doute', 'Dosage dans le liquide cérébrospinal (amyloïde diminuée, Tau augmentée) ou imagerie TEP ; des tests sanguins sont en développement.']],
+      ['Biomarqueurs{g}, en cas de doute', 'Dosage dans le liquide cérébrospinal{g} (amyloïde diminuée, Tau augmentée) ou imagerie TEP ; des tests sanguins sont en développement.']],
   },
 };
 
@@ -301,19 +334,26 @@ for (const raw of md) {
   else body.push(P(l));
 }
 
-// ---------- bibliographie et annexes
+// ---------- annexes
 cur = PART[0];
-body.push(new Paragraph({ children: [new PageBreak()] }), banner('Bibliographie')); toc.push([1, 'Bibliographie', NAVY]);
-body.push(P('*Références présentées selon les normes APA (7e édition), classées par type de source puis par ordre alphabétique.*', { tight: true, after: 160 }));
-for (const b of fs.readFileSync('biblio.txt', 'utf8').split('\n').filter(Boolean)) {
-  if (b.startsWith('## ')) { body.push(h3(b.slice(3))); continue; }
-  body.push(new Paragraph({ children: runs(b, { size: 21 }), spacing: { line: 264, lineRule: LineRuleType.AUTO, after: 100 }, indent: { left: 567, hanging: 567 } }));
-}
 body.push(new Paragraph({ children: [new PageBreak()] }), banner('Annexes')); toc.push([1, 'Annexes', NAVY]);
-body.push(h2('Annexe 1 – Liste des abréviations')); toc.push([2, 'Annexe 1 – Liste des abréviations']);
+body.push(h2('Annexe 1 – Glossaire')); toc.push([2, 'Annexe 1 – Glossaire']);
+body.push(P('Les termes suivis d\'un astérisque (*) dans le texte sont définis ici, par ordre alphabétique.', { tight: true, after: 80 }));
+body.push(...D.tables.glossaire());
+body.push(h2('Annexe 2 – Liste des abréviations')); toc.push([2, 'Annexe 2 – Liste des abréviations']);
 body.push(...D.tables.abrev());
-body.push(h2('Annexe 2 – Fiche d\'évaluation des capacités physiques')); toc.push([2, 'Annexe 2 – Fiche d\'évaluation des capacités physiques']);
+body.push(h2('Annexe 3 – Fiche d\'évaluation des capacités physiques')); toc.push([2, 'Annexe 3 – Fiche d\'évaluation des capacités physiques']);
 body.push(...D.tables.evaltests());
+
+// ---------- bibliographie (placée en début de dossier)
+const bb = banner('Bibliographie', true); const biblio = [bb];
+biblio.push(P('Références rédigées selon le guide de rédaction bibliographique fourni en cours (d\'après Doc\'INSA) : auteurs en majuscules, trois auteurs au maximum suivis de « et al. », support [en ligne] et date de consultation pour les documents électroniques. Classement par type de source, puis par ordre alphabétique.', { tight: true, after: 160, run: { size: 21, italics: true, color: '595959' } }));
+for (const x of fs.readFileSync('biblio.txt', 'utf8').split('\n').filter(Boolean)) {
+  if (x.startsWith('## ')) { biblio.push(h3(x.slice(3))); continue; }
+  biblio.push(new Paragraph({ children: runs(x, { size: 20 }), spacing: { line: 252, lineRule: LineRuleType.AUTO, after: 70 }, indent: { left: 567, hanging: 567 } }));
+}
+biblio.push(new Paragraph({ children: [new PageBreak()] }));
+toc.unshift([1, 'Bibliographie', NAVY]);
 
 // ---------- page de garde
 const cover = [
@@ -347,11 +387,12 @@ for (const [lvl, t, col] of toc) {
   const pg = PAGES[t] ?? '00';
   const size = lvl === 1 ? 23 : lvl === 2 ? 21 : 19;
   somm.push(new Paragraph({ tabStops: [{ type: TabStopType.RIGHT, position: W, leader: 'dot' }],
-    indent: { left: (lvl - 1) * 360 }, spacing: { after: lvl === 1 ? 60 : 10, before: lvl === 1 ? 140 : 0 },
+    indent: { left: (lvl - 1) * 360 }, spacing: { after: lvl === 1 ? 40 : 6, before: lvl === 1 ? 100 : 0 },
     children: [new TextRun({ text: typo(t), bold: lvl === 1, size, color: lvl === 1 ? col : (lvl === 3 ? '595959' : '262626') }),
       new TextRun({ text: '\t' + pg, bold: lvl === 1, size, color: lvl === 1 ? col : '262626' })] }));
 }
-somm.push(new Paragraph({ children: [new PageBreak()] }));
+somm.push(...box('Lecture', 'Les termes suivis d\'un astérisque (*) sont expliqués dans le glossaire (annexe 1).', [NAVY, 'EDF1F7'], { size: 21 }).slice(0, 2));
+fs.writeFileSync('toc.json', JSON.stringify(toc.map(t => t[1])));
 
 const doc = new Document({
   creator: 'Binôme L2 APAS', title: 'La maladie d\'Alzheimer',
@@ -380,7 +421,7 @@ const doc = new Document({
     footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER,
       children: [new TextRun({ children: [PageNumber.CURRENT], size: 20, bold: true, color: NAVY })] })] }),
       first: new Footer({ children: [new Paragraph({ children: [] })] }) },
-    children: [...cover, ...somm, ...body],
+    children: [...cover, ...somm, ...biblio, ...body],
   }],
 });
 Packer.toBuffer(doc).then(b => { fs.writeFileSync('Dossier_Alzheimer_L2APAS.docx', b); console.log('ok', toc.length); });

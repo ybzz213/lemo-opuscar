@@ -1,6 +1,6 @@
 # Introduction
 
-Le vieillissement de la population représente aujourd'hui un enjeu majeur de santé publique. Avec l'augmentation de l'espérance de vie, les maladies neurodégénératives occupent une place de plus en plus importante. Parmi elles, la **maladie d'Alzheimer** est l'une des plus fréquentes et des plus préoccupantes, en raison de ses conséquences sur les capacités cognitives, physiques et sur l'autonomie des personnes touchées.
+Le vieillissement de la population représente aujourd'hui un enjeu majeur de santé publique. Avec l'augmentation de l'espérance de vie, les maladies neurodégénératives{g} occupent une place de plus en plus importante. Parmi elles, la **maladie d'Alzheimer** est l'une des plus fréquentes et des plus préoccupantes, en raison de ses conséquences sur les capacités cognitives, physiques et sur l'autonomie des personnes touchées.
 
 Cette pathologie progressive altère la mémoire, le langage, l'orientation et le raisonnement, puis le comportement, la motricité et l'autonomie. Ses conséquences touchent aussi l'entourage et les professionnels qui accompagnent la personne.
 
@@ -16,9 +16,9 @@ Pour y répondre, nous présenterons d'abord les caractéristiques de la maladie
 
 ## 1.1. Définition et présentation générale
 
-!def:Maladie d'Alzheimer|Maladie neurodégénérative caractérisée par une détérioration **progressive et irréversible** des neurones, qui altère d'abord les fonctions cognitives : mémoriser, comprendre, communiquer, raisonner et agir (Inserm, 2025).
+!def:Maladie d'Alzheimer|Maladie neurodégénérative caractérisée par une détérioration **progressive et irréversible** des neurones{g}, qui altère d'abord les fonctions cognitives{g} : mémoriser, comprendre, communiquer, raisonner et agir (Inserm, 2025).
 
-La maladie d'Alzheimer est la cause la plus fréquente de **trouble neurocognitif majeur** (anciennement appelé démence) chez la personne âgée. Elle apparaît le plus souvent après 65 ans, mais des formes précoces, beaucoup plus rares, existent.
+La maladie d'Alzheimer est la cause la plus fréquente de **trouble neurocognitif majeur**{g} (anciennement appelé démence) chez la personne âgée. Elle apparaît le plus souvent après 65 ans, mais des formes précoces, beaucoup plus rares, existent.
 
 Elle ne doit pas être confondue avec le vieillissement normal. Avec l'âge, il est fréquent de chercher un nom ou d'oublier un rendez-vous, puis de s'en souvenir plus tard. Dans la maladie d'Alzheimer, l'information n'est pas enregistrée : les troubles s'aggravent et finissent par retentir sur la vie quotidienne.
 
@@ -48,25 +48,25 @@ La maladie se caractérise par **deux types de lésions** cérébrales qui agiss
 
 ### 1.3.1. Les plaques amyloïdes
 
-La protéine bêta-amyloïde provient d'une protéine normalement présente dans la membrane des neurones, la **protéine précurseur de l'amyloïde (APP)**. Dans la maladie, certains de ses fragments s'accumulent anormalement **à l'extérieur des neurones** et forment des **plaques amyloïdes**. Celles-ci perturbent l'environnement des neurones et la communication entre eux.
+La protéine bêta-amyloïde provient d'une protéine normalement présente dans la membrane des neurones, la **protéine précurseur de l'amyloïde (APP)**{g}. Dans la maladie, certains de ses fragments s'accumulent anormalement **à l'extérieur des neurones** et forment des **plaques amyloïdes**. Celles-ci perturbent l'environnement des neurones et la communication entre eux.
 
 ### 1.3.2. Les dégénérescences neurofibrillaires
 
-La protéine **Tau** stabilise normalement les **microtubules**, qui forment le « squelette » du neurone et servent au transport des substances à l'intérieur de la cellule. Dans la maladie, Tau subit une **hyperphosphorylation** : elle se détache des microtubules et s'agrège **à l'intérieur des neurones**. Le transport interne est perturbé, puis le neurone dégénère et meurt.
+La protéine **Tau** stabilise normalement les **microtubules**{g}, qui forment le « squelette » du neurone et servent au transport des substances à l'intérieur de la cellule. Dans la maladie, Tau subit une **hyperphosphorylation**{g} : elle se détache des microtubules et s'agrège **à l'intérieur des neurones**. Le transport interne est perturbé, puis le neurone dégénère et meurt.
 
 ### 1.3.3. Les conséquences sur le cerveau
 
-Les lésions touchent d'abord l'**hippocampe**, une structure du lobe temporal indispensable à la formation des nouveaux souvenirs : c'est pourquoi les troubles de la mémoire récente sont souvent les premiers signes. Elles s'étendent ensuite progressivement au reste du cortex, selon une progression décrite par Braak et Braak (1991), ce qui explique l'apparition successive des troubles du langage, de l'orientation, des gestes et du raisonnement.
+Les lésions touchent d'abord l'**hippocampe**{g}, une structure du lobe temporal indispensable à la formation des nouveaux souvenirs : c'est pourquoi les troubles de la mémoire récente sont souvent les premiers signes. Elles s'étendent ensuite progressivement au reste du cortex{g}, selon une progression décrite par Braak et Braak (1991), ce qui explique l'apparition successive des troubles du langage, de l'orientation, des gestes et du raisonnement.
 
 > retenir|Plaques amyloïdes (hors du neurone) + dégénérescence de Tau (dans le neurone) = mort des neurones, d'abord dans l'hippocampe (mémoire), puis dans le reste du cerveau.
 
 ## 1.4. Les manifestations cliniques
 
-Les troubles cognitifs de la maladie sont souvent résumés par l'expression **syndrome aphaso-apraxo-agnosique**, auquel s'ajoutent les troubles de la mémoire et des fonctions exécutives (Ministère de la Santé, s.d.). Le tableau 3 les présente avec des exemples concrets.
+Les troubles cognitifs de la maladie sont souvent résumés par l'expression **syndrome aphaso-apraxo-agnosique**{g}, auquel s'ajoutent les troubles de la mémoire et des fonctions exécutives{g} (Ministère de la Santé, s.d.). Le tableau 3 les présente avec des exemples concrets.
 
 !table:clinique
 
-Deux éléments sont essentiels pour l'enseignant en APA. D'une part, la **mémoire procédurale** (celle des gestes automatisés : marcher, danser, faire du vélo) est longtemps préservée : on peut s'appuyer sur elle pour faire pratiquer. D'autre part, la personne n'a souvent pas conscience de ses troubles : c'est l'**anosognosie**, qui complique le repérage et l'adhésion aux soins.
+Deux éléments sont essentiels pour l'enseignant en APA. D'une part, la **mémoire procédurale**{g} (celle des gestes automatisés : marcher, danser, faire du vélo) est longtemps préservée : on peut s'appuyer sur elle pour faire pratiquer. D'autre part, la personne n'a souvent pas conscience de ses troubles : c'est l'**anosognosie**{g}, qui complique le repérage et l'adhésion aux soins.
 
 ## 1.5. Les conséquences physiques et motrices
 
@@ -74,7 +74,7 @@ Longtemps vue comme une maladie « de la mémoire », la maladie d'Alzheimer a a
 
 !cards:moteur
 
-Ces troubles s'entretiennent les uns les autres : la maladie réduit l'activité physique, et l'inactivité aggrave à son tour la perte d'autonomie. On parle de **cercle vicieux du déconditionnement** (figure 2).
+Ces troubles s'entretiennent les uns les autres : la maladie réduit l'activité physique, et l'inactivité aggrave à son tour la perte d'autonomie. On parle de **cercle vicieux du déconditionnement**{g} (figure 2).
 
 !fig:fig3.png|Figure 2 – Le cercle vicieux du déconditionnement physique (réalisation personnelle)
 
@@ -86,7 +86,7 @@ Ces troubles s'entretiennent les uns les autres : la maladie réduit l'activité
 
 ## 1.7. Les stades d'évolution
 
-L'évolution se fait sur plusieurs années, souvent estimées entre 8 et 12 ans après le diagnostic, avec de grandes différences selon les personnes. Elle est précédée d'une longue phase silencieuse, durant laquelle les lésions s'installent sans symptôme. On distingue trois stades, souvent repérés par le score au **MMSE** (test noté sur 30) (tableau 4).
+L'évolution se fait sur plusieurs années, souvent estimées entre 8 et 12 ans après le diagnostic, avec de grandes différences selon les personnes. Elle est précédée d'une longue phase silencieuse, durant laquelle les lésions s'installent sans symptôme. On distingue trois stades, souvent repérés par le score au **MMSE**{g} (test noté sur 30) (tableau 4).
 
 !table:stades
 
@@ -128,7 +128,7 @@ Le diagnostic est posé en **consultation mémoire**, ou dans un **centre mémoi
 
 Le médecin doit aussi écarter d'autres causes de troubles cognitifs : démence vasculaire, maladie à corps de Lewy, dégénérescence fronto-temporale ou dépression.
 
-L'**annonce du diagnostic** se fait lors d'une consultation dédiée, en présence d'un proche si la personne le souhaite. Elle ouvre droit à la reconnaissance en **affection de longue durée (ALD 15)**, qui permet une prise en charge des soins à 100 % par l'Assurance Maladie, et donc la prescription d'une activité physique adaptée.
+L'**annonce du diagnostic** se fait lors d'une consultation dédiée, en présence d'un proche si la personne le souhaite. Elle ouvre droit à la reconnaissance en **affection de longue durée (ALD 15)**{g}, qui permet une prise en charge des soins à 100 % par l'Assurance Maladie, et donc la prescription d'une activité physique adaptée.
 
 ## 2.3. Traiter
 
@@ -168,7 +168,7 @@ Chez une personne atteinte de la maladie d'Alzheimer, ces repères de l'OMS (202
 
 ### 3.2.1. Un rôle de prévention
 
-Une activité physique régulière est associée à un risque plus faible de déclin cognitif et de démence. Dans une cohorte canadienne de plus de 4 000 personnes âgées suivies cinq ans, les plus actives avaient un risque nettement plus faible de développer une maladie d'Alzheimer (Laurin et al., 2001).
+Une activité physique régulière est associée à un risque plus faible de déclin cognitif et de démence. Dans une cohorte{g} canadienne de plus de 4 000 personnes âgées suivies cinq ans, les plus actives avaient un risque nettement plus faible de développer une maladie d'Alzheimer (Laurin et al., 2001).
 
 ### 3.2.2. Les mécanismes biologiques
 
@@ -184,7 +184,7 @@ L'analyse de ces études permet de distinguer trois niveaux de preuve :
 
 - **Capacités physiques et autonomie : effet le plus solide.** Les programmes d'exercice améliorent la réalisation des activités de la vie quotidienne (Forbes et al., 2015 ; Rolland et al., 2007).
 - **Humeur et comportement : effet encourageant.** L'exercice réduit les symptômes neuropsychiatriques comme l'anxiété ou l'irritabilité (Hoffmann et al., 2016).
-- **Cognition : résultats partagés.** Une méta-analyse retrouve un effet positif (Groot et al., 2016), mais un grand essai n'en montre pas (Lamb et al., 2018).
+- **Cognition : résultats partagés.** Une méta-analyse{g} retrouve un effet positif (Groot et al., 2016), mais un grand essai n'en montre pas (Lamb et al., 2018).
 
 > retenir|L'activité physique ne guérit pas la maladie d'Alzheimer. Elle permet surtout de **maintenir les capacités physiques et l'autonomie**, d'améliorer l'humeur et la qualité de vie, avec des effets possibles mais discutés sur la cognition.
 
@@ -210,7 +210,7 @@ Le **tai-chi** est l'art martial le plus étudié chez les personnes âgées. Se
 
 ### 3.4.1. Évaluer avant de proposer
 
-Avant tout programme, l'enseignant en APA s'appuie sur l'avis médical et évalue les capacités physiques avec des tests simples et répétables : vitesse de marche, Timed Up and Go (TUG), appui unipodal, lever de chaise, SPPB ou test de marche de 6 minutes (détails en annexe 2). Répétés en fin de cycle, ils permettent de mesurer les progrès.
+Avant tout programme, l'enseignant en APA s'appuie sur l'avis médical et évalue les capacités physiques avec des tests simples et répétables : vitesse de marche, Timed Up and Go (TUG), appui unipodal, lever de chaise, SPPB ou test de marche de 6 minutes (détails en annexe 3). Répétés en fin de cycle, ils permettent de mesurer les progrès.
 
 ### 3.4.2. Adapter selon le stade
 
