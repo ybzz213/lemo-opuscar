@@ -383,10 +383,13 @@ const cover = [
 // ---------- sommaire
 cur = PART[0];
 const somm = [banner('Sommaire')];
+let prevPg = null;
 for (const [lvl, t, col] of toc) {
-  const pg = PAGES[t] ?? '00';
+  const pgReal = PAGES[t] ?? '00';
+  const same = pgReal === prevPg; prevPg = pgReal;
+  const pg = same ? '' : pgReal;
   const size = lvl === 1 ? 24 : lvl === 2 ? 21 : 19;
-  const ind = 900 + (lvl - 1) * 360;
+  const ind = 900 + (same ? 450 : 0);
   const c = lvl === 1 ? col : (lvl === 3 ? '595959' : '262626');
   somm.push(new Paragraph({ tabStops: [{ type: TabStopType.RIGHT, position: 600 }, { type: TabStopType.LEFT, position: ind }],
     indent: { left: ind, hanging: ind },
