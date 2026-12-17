@@ -11,5 +11,10 @@ for h in heads:
   for i in range(p,n):
     if key in norm(txt[i]): res[h]=str(i+1); p=i; break
   else: print('MISSING',h)
+def roman(n):
+  return ['i','ii','iii','iv','v','vi','vii','viii','ix','x'][n-1]
+intro=int(res['Introduction']); raw=dict(res)
+res={h:(roman(int(v)) if int(v)<intro else str(int(v)-intro+1)) for h,v in raw.items()}
+res=dict(res); res['_phys']=raw
 json.dump(res,open('pages.json','w'),ensure_ascii=False)
-print('biblio',res['Bibliographie'],'| contenu',res['Introduction'],'->',int(res['Annexes'])-1,'=',int(res['Annexes'])-int(res['Introduction']),'pages | total',n)
+print('contenu: pages 1 ->', int(raw['Annexes'])-intro, '| annexes', res['Annexes'], '| total physique', n)

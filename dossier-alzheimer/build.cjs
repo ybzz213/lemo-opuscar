@@ -1,7 +1,7 @@
 const fs = require('fs');
 const { Document, Packer, Paragraph, TextRun, HeadingLevel, AlignmentType, Table, TableRow, TableCell, WidthType,
   ShadingType, BorderStyle, ImageRun, PageBreak, Footer, Header, PageNumber, LevelFormat, TabStopType, LineRuleType,
-  VerticalAlign } = require('docx');
+  VerticalAlign, NumberFormat } = require('docx');
 
 const PAGES = fs.existsSync('pages.json') ? JSON.parse(fs.readFileSync('pages.json')) : {};
 const FONT = 'Calibri';
@@ -336,6 +336,7 @@ for (const raw of md) {
 
 // ---------- annexes
 cur = PART[0];
+const ANNEX = body.length;
 body.push(new Paragraph({ children: [new PageBreak()] }), banner('Annexes')); toc.push([1, 'Annexes', NAVY]);
 body.push(h2('Annexe 1 – Glossaire')); toc.push([2, 'Annexe 1 – Glossaire']);
 body.push(P('Les termes suivis d\'un astérisque (*) dans le texte sont définis ici, par ordre alphabétique.', { tight: true, after: 80 }));
@@ -352,7 +353,6 @@ for (const x of fs.readFileSync('biblio.txt', 'utf8').split('\n').filter(Boolean
   if (x.startsWith('## ')) { biblio.push(h3(x.slice(3))); continue; }
   biblio.push(new Paragraph({ children: runs(x, { size: 20 }), spacing: { line: 252, lineRule: LineRuleType.AUTO, after: 70 }, indent: { left: 567, hanging: 567 } }));
 }
-biblio.push(new Paragraph({ children: [new PageBreak()] }));
 toc.unshift([1, 'Bibliographie', NAVY]);
 
 // ---------- page de garde
@@ -413,15 +413,21 @@ const doc = new Document({
     { reference: 'cartes', levels: [{ level: 0, format: LevelFormat.BULLET, text: '\u2022', alignment: AlignmentType.LEFT,
       style: { paragraph: { indent: { left: 284, hanging: 200 } } } }] },
   ] },
-  sections: [{
-    properties: { titlePage: true, page: { margin: { top: 1300, bottom: 1300, left: 1418, right: 1418 } } },
-    headers: { default: new Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, border: { bottom: line('D9D9D9', 4) },
-      children: [new TextRun({ text: typo('La maladie d\'Alzheimer – Dossier L2 APAS'), size: 17, color: '8C8C8C' })] })] }),
-      first: new Header({ children: [new Paragraph({ children: [] })] }) },
-    footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER,
-      children: [new TextRun({ children: [PageNumber.CURRENT], size: 20, bold: true, color: NAVY })] })] }),
-      first: new Footer({ children: [new Paragraph({ children: [] })] }) },
-    children: [...cover, ...somm, ...biblio, ...body],
-  }],
+  sections: (() => {
+    const hdr = new Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, border: { bottom: line('D9D9D9', 4) },
+      children: [new TextRun({ text: typo('La maladie d\'Alzheimer – Dossier L2 APAS'), size: 17, color: '8C8C8C' })] })] });
+    const ftr = () => new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER,
+      children: [new TextRun({ children: [PageNumber.CURRENT], size: 20, bold: true, color: NAVY })] })] });
+    const margin = { top: 1300, bottom: 1300, left: 1418, right: 1418 };
+    const emptyH = new Header({ children: [new Paragraph({ children: [] })] }), emptyF = new Footer({ children: [new Paragraph({ children: [] })] });
+    return [
+      { properties: { titlePage: true, page: { margin, pageNumbers: { start: 1, formatType: NumberFormat.LOWER_ROMAN } } },
+        headers: { default: hdr, first: emptyH }, footers: { default: ftr(), first: emptyF }, children: [...cover, ...somm, ...biblio] },
+      { properties: { page: { margin, pageNumbers: { start: 1, formatType: NumberFormat.DECIMAL } } },
+        headers: { default: hdr }, footers: { default: ftr() }, children: body.slice(0, ANNEX) },
+      { properties: { page: { margin, pageNumbers: { formatType: NumberFormat.DECIMAL } } },
+        headers: { default: hdr }, footers: { default: ftr() }, children: body.slice(ANNEX + 1) },
+    ];
+  })(),
 });
 Packer.toBuffer(doc).then(b => { fs.writeFileSync('Dossier_Alzheimer_L2APAS.docx', b); console.log('ok', toc.length); });
