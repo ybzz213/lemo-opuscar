@@ -383,17 +383,16 @@ const cover = [
 // ---------- sommaire
 cur = PART[0];
 const somm = [banner('Sommaire')];
-let num = 0;
 for (const [lvl, t, col] of toc) {
-  if (lvl === 3) continue;
   const pg = PAGES[t] ?? '00';
-  const size = lvl === 1 ? 24 : 21;
-  const label = lvl === 1 ? `${++num}.\t` : '';
-  somm.push(new Paragraph({ tabStops: [{ type: TabStopType.LEFT, position: 425 }, { type: TabStopType.RIGHT, position: W, leader: 'dot' }],
-    indent: lvl === 1 ? { left: 425, hanging: 425 } : { left: 790 },
-    spacing: { after: lvl === 1 ? 50 : 10, before: lvl === 1 ? 160 : 0 },
-    children: [new TextRun({ text: label + typo(t), bold: lvl === 1, size, color: lvl === 1 ? col : '262626' }),
-      new TextRun({ text: '\t' + pg, bold: lvl === 1, size, color: lvl === 1 ? col : '262626' })] }));
+  const size = lvl === 1 ? 24 : lvl === 2 ? 21 : 19;
+  const ind = 900 + (lvl - 1) * 360;
+  const c = lvl === 1 ? col : (lvl === 3 ? '595959' : '262626');
+  somm.push(new Paragraph({ tabStops: [{ type: TabStopType.RIGHT, position: 600 }, { type: TabStopType.LEFT, position: ind }],
+    indent: { left: ind, hanging: ind },
+    spacing: { after: lvl === 1 ? 40 : 4, before: lvl === 1 ? 140 : 0 },
+    children: [new TextRun({ text: '\t' + pg, bold: true, size, color: lvl === 1 ? col : '7F7F7F' }),
+      new TextRun({ text: '\t' + typo(t), bold: lvl === 1, size, color: c })] }));
 }
 somm.push(...box('Lecture', 'Les termes suivis d\'un astérisque (*) sont expliqués dans le glossaire (annexe 1).', [NAVY, 'EDF1F7'], { size: 21 }).slice(0, 2));
 fs.writeFileSync('toc.json', JSON.stringify(toc.map(t => t[1])));
