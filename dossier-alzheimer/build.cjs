@@ -383,12 +383,16 @@ const cover = [
 // ---------- sommaire
 cur = PART[0];
 const somm = [banner('Sommaire')];
+let num = 0;
 for (const [lvl, t, col] of toc) {
+  if (lvl === 3) continue;
   const pg = PAGES[t] ?? '00';
-  const size = lvl === 1 ? 23 : lvl === 2 ? 21 : 19;
-  somm.push(new Paragraph({ tabStops: [{ type: TabStopType.RIGHT, position: W, leader: 'dot' }],
-    indent: { left: (lvl - 1) * 360 }, spacing: { after: lvl === 1 ? 40 : 6, before: lvl === 1 ? 100 : 0 },
-    children: [new TextRun({ text: typo(t), bold: lvl === 1, size, color: lvl === 1 ? col : (lvl === 3 ? '595959' : '262626') }),
+  const size = lvl === 1 ? 24 : 21;
+  const label = lvl === 1 ? `${++num}.\t` : '';
+  somm.push(new Paragraph({ tabStops: [{ type: TabStopType.LEFT, position: 425 }, { type: TabStopType.RIGHT, position: W, leader: 'dot' }],
+    indent: lvl === 1 ? { left: 425, hanging: 425 } : { left: 790 },
+    spacing: { after: lvl === 1 ? 50 : 10, before: lvl === 1 ? 160 : 0 },
+    children: [new TextRun({ text: label + typo(t), bold: lvl === 1, size, color: lvl === 1 ? col : '262626' }),
       new TextRun({ text: '\t' + pg, bold: lvl === 1, size, color: lvl === 1 ? col : '262626' })] }));
 }
 somm.push(...box('Lecture', 'Les termes suivis d\'un astérisque (*) sont expliqués dans le glossaire (annexe 1).', [NAVY, 'EDF1F7'], { size: 21 }).slice(0, 2));
