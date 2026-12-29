@@ -378,9 +378,14 @@ const cover = [
       new Paragraph({ border: { top: line('C8691C', 18) }, spacing: { before: 0, after: 0 }, children: [] }),
       new Paragraph({ spacing: { before: 160 }, children: [new TextRun({ text: typo('Caractéristiques, prise en charge et effets de l\'activité physique adaptée'), size: 28, italics: true, color: 'FFFFFF' })] }),
     ] })] })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 1500, after: 1900 },
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 1100, after: 1300 },
     children: [new ImageRun({ type: 'png', data: fs.readFileSync('cover.png'), transformation: { width: 560, height: 280 } })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: 'Année universitaire 2026-2027', size: 22, color: '595959' })] }),
+  new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: [4535, 4535], rows: [new TableRow({ children: [
+    new TableCell({ width: { size: 4535, type: WidthType.DXA }, borders: { ...noBorders, left: line('C8691C', 24) }, margins: { left: 200 },
+      children: [cellP('Réalisé par', { size: 19, color: '7F7F7F' }), cellP('**ARBOUZ Yacoub**', { size: 22, before: 40 }), cellP('**BELLEE Sacha**', { size: 22, before: 20 })] }),
+    new TableCell({ width: { size: 4535, type: WidthType.DXA }, borders: { ...noBorders, left: line('C8691C', 24) }, margins: { left: 200 },
+      children: [cellP('Enseignant', { size: 19, color: '7F7F7F' }), cellP('**G. Quarck**', { size: 22, before: 40 }), cellP('Année universitaire 2026-2027', { size: 22, before: 20 })] }),
+  ] })] }),
   new Paragraph({ children: [new PageBreak()] }),
 ];
 
