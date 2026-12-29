@@ -373,7 +373,7 @@ const cover = [
     children: [new ImageRun({ type: 'png', data: fs.readFileSync('cover.png'), transformation: { width: 600, height: 237 } })] }),
   new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: [4535, 4535], rows: [new TableRow({ children: [
     new TableCell({ width: { size: 4535, type: WidthType.DXA }, borders: { ...noBorders, left: line('C8691C', 24) }, margins: { left: 200 },
-      children: [cellP('Réalisé par', { size: 19, color: '7F7F7F' }), cellP('**[NOM Prénom 1]** – n° [à compléter]', { size: 22, before: 40 }), cellP('**[NOM Prénom 2]** – n° [à compléter]', { size: 22, before: 20 })] }),
+      children: [cellP('Réalisé par', { size: 19, color: '7F7F7F' }), cellP('**ARBOUZ Yacoub** – n° [à compléter]', { size: 22, before: 40 }), cellP('**BELLEE Sacha** – n° [à compléter]', { size: 22, before: 20 })] }),
     new TableCell({ width: { size: 4535, type: WidthType.DXA }, borders: { ...noBorders, left: line('C8691C', 24) }, margins: { left: 200 },
       children: [cellP('Enseignant', { size: 19, color: '7F7F7F' }), cellP('**G. Quarck**', { size: 22, before: 40 }), cellP('Année universitaire 2026-2027', { size: 22, before: 20 })] }),
   ] })] }),
