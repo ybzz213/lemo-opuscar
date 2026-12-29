@@ -345,6 +345,8 @@ body.push(h2('Annexe 2 – Liste des abréviations')); toc.push([2, 'Annexe 2 �
 body.push(...D.tables.abrev());
 body.push(h2('Annexe 3 – Fiche d\'évaluation des capacités physiques')); toc.push([2, 'Annexe 3 – Fiche d\'évaluation des capacités physiques']);
 body.push(...D.tables.evaltests());
+body.push(new Paragraph({ spacing: { before: 160 }, keepNext: true, border: { top: { style: BorderStyle.SINGLE, size: 6, color: 'BFBFBF', space: 6 } }, children: [new TextRun({ text: 'Note sur la réalisation du dossier', bold: true, size: 20, color: NAVY })] }));
+body.push(new Paragraph({ spacing: { after: 0, line: 276 }, children: [new TextRun({ text: typo("La mise en page de ce dossier (page de garde, couleurs, tableaux, figures, sommaire et mise en forme de la bibliographie) a été réalisée avec l'aide de Claude, un assistant d'intelligence artificielle développé par Anthropic. Claude nous a aussi aidés à structurer le plan, à reformuler certains passages et à proposer des références, que nous avons ensuite relues et vérifiées."), size: 20, italics: true, color: '595959' })] }));
 
 // ---------- bibliographie (placée en début de dossier)
 const bb = banner('Bibliographie', true); const biblio = [bb];
@@ -357,9 +359,16 @@ toc.unshift([1, 'Bibliographie', NAVY]);
 
 // ---------- page de garde
 const cover = [
+  new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: [W - 2600, 2600], rows: [new TableRow({ children: [
+    new TableCell({ width: { size: W - 2600, type: WidthType.DXA }, borders: noBorders, verticalAlign: VerticalAlign.CENTER, children: [
   new Paragraph({ spacing: { after: 60 }, children: [new TextRun({ text: 'UNIVERSITÉ DE CAEN NORMANDIE', bold: true, size: 22, color: NAVY, characterSpacing: 40 })] }),
   new Paragraph({ spacing: { after: 0 }, children: [new TextRun({ text: 'UFR STAPS – Licence 2, parcours Activité Physique Adaptée et Santé', size: 20, color: '595959' })] }),
-  new Paragraph({ spacing: { after: 500 }, children: [new TextRun({ text: 'UE Identification des publics spécifiques – G. Quarck', size: 20, color: '595959' })] }),
+  new Paragraph({ spacing: { after: 0 }, children: [new TextRun({ text: 'UE Identification des publics spécifiques', size: 20, color: '595959' })] }),
+    ] }),
+    new TableCell({ width: { size: 2600, type: WidthType.DXA }, borders: noBorders, verticalAlign: VerticalAlign.CENTER, children: [
+      new Paragraph({ alignment: AlignmentType.RIGHT, children: [new ImageRun({ type: 'png', data: fs.readFileSync('logo_unicaen.png'), transformation: { width: 150, height: Math.round(150 * 508 / 956) } })] }) ] }),
+  ] })] }),
+  new Paragraph({ spacing: { after: 400 }, children: [] }),
   new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: [W], rows: [new TableRow({ children: [new TableCell({
     width: { size: W, type: WidthType.DXA }, shading: { fill: NAVY, type: ShadingType.CLEAR, color: 'auto' }, borders: noBorders,
     margins: { top: 500, bottom: 500, left: 400, right: 400 },
@@ -369,14 +378,9 @@ const cover = [
       new Paragraph({ border: { top: line('C8691C', 18) }, spacing: { before: 0, after: 0 }, children: [] }),
       new Paragraph({ spacing: { before: 160 }, children: [new TextRun({ text: typo('Caractéristiques, prise en charge et effets de l\'activité physique adaptée'), size: 28, italics: true, color: 'FFFFFF' })] }),
     ] })] })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 300, after: 300 },
-    children: [new ImageRun({ type: 'png', data: fs.readFileSync('cover.png'), transformation: { width: 600, height: 237 } })] }),
-  new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: [4535, 4535], rows: [new TableRow({ children: [
-    new TableCell({ width: { size: 4535, type: WidthType.DXA }, borders: { ...noBorders, left: line('C8691C', 24) }, margins: { left: 200 },
-      children: [cellP('Réalisé par', { size: 19, color: '7F7F7F' }), cellP('**ARBOUZ Yacoub** – n° [à compléter]', { size: 22, before: 40 }), cellP('**BELLEE Sacha** – n° [à compléter]', { size: 22, before: 20 })] }),
-    new TableCell({ width: { size: 4535, type: WidthType.DXA }, borders: { ...noBorders, left: line('C8691C', 24) }, margins: { left: 200 },
-      children: [cellP('Enseignant', { size: 19, color: '7F7F7F' }), cellP('**G. Quarck**', { size: 22, before: 40 }), cellP('Année universitaire 2026-2027', { size: 22, before: 20 })] }),
-  ] })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 1500, after: 1900 },
+    children: [new ImageRun({ type: 'png', data: fs.readFileSync('cover.png'), transformation: { width: 560, height: 280 } })] }),
+  new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: 'Année universitaire 2026-2027', size: 22, color: '595959' })] }),
   new Paragraph({ children: [new PageBreak()] }),
 ];
 

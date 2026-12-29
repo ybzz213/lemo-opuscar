@@ -48,12 +48,13 @@ f3+=`<circle cx='${cx}' cy='${cy}' r='78' fill='#FCF0E3' stroke='#C8691C' stroke
 f3+=`<text ${F}x='${cx}' y='${cy-8}' text-anchor='middle' font-size='16' font-weight='700' fill='#9A4E12'>L’APA casse</text><text ${F}x='${cx}' y='${cy+14}' text-anchor='middle' font-size='16' font-weight='700' fill='#9A4E12'>ce cercle</text>`;
 f3+=`</svg>`;
 // couverture : réseau de neurones
-let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647; return seed/2147483647;};
-const pts=[]; for(let i=0;i<70;i++) pts.push([20+rnd()*720, 20+rnd()*260]);
-let cv=`<svg xmlns='http://www.w3.org/2000/svg' width='760' height='300' viewBox='0 0 760 300'><rect width='100%' height='100%' fill='white'/>`;
+let seed=11; const rnd=()=>{seed=(seed*16807)%2147483647; return seed/2147483647;};
+const pts=[]; while(pts.length<64){const x=rnd()*2-1,y=rnd()*2-1; if(x*x+y*y<=1) pts.push([380+x*330, 190+y*160]);}
+let cv=`<svg xmlns='http://www.w3.org/2000/svg' width='760' height='380' viewBox='0 0 760 380'><rect width='100%' height='100%' fill='white'/>`;
+const op=x=>Math.max(0.22, Math.min(1, 1.25-(x-50)/520));
 for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const [x1,y1]=pts[i],[x2,y2]=pts[j];const dd=Math.hypot(x1-x2,y1-y2);
- if(dd<95){const fade=Math.max(0.08,1-((x1+x2)/2)/760); cv+=`<line x1='${x1}' y1='${y1}' x2='${x2}' y2='${y2}' stroke='#2E5A9C' stroke-opacity='${(fade*0.7).toFixed(2)}' stroke-width='1.3' ${((x1+x2)/2>470)?"stroke-dasharray='4 5'":''}/>`;}}
-pts.forEach(([x,y])=>{const fade=Math.max(0.15,1-x/760); cv+=`<circle cx='${x}' cy='${y}' r='${x>470?4:6}' fill='${x>470?'#C8D3E6':'#1F3A68'}' fill-opacity='${fade.toFixed(2)}'/>`;});
+ if(dd<88){const mx=(x1+x2)/2; cv+=`<line x1='${x1}' y1='${y1}' x2='${x2}' y2='${y2}' stroke='#2E5A9C' stroke-opacity='${(op(mx)*0.65).toFixed(2)}' stroke-width='1.3' ${mx>480?"stroke-dasharray='4 5'":''}/>`;}}
+pts.forEach(([x,y])=>{cv+=`<circle cx='${x}' cy='${y}' r='${x>480?4.5:6}' fill='${x>480?'#8FA6CC':'#1F3A68'}' fill-opacity='${op(x).toFixed(2)}'/>`;});
 cv+=`</svg>`;
 (async()=>{const b=await chromium.launch();const p=await b.newPage({deviceScaleFactor:3});
 for(const [n,s] of [['fig1',f1],['fig2',f2],['fig3',f3],['cover',cv]]){await p.setContent(`<html><body style='margin:0'>${s}</body></html>`);const e=await p.$('svg');await e.screenshot({path:n+'.png'});}
